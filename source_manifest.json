@@ -1,0 +1,278 @@
+{
+  "project": "dreamio_world",
+  "description": "Third-party library manifest for dreamio_world UGC platform",
+  "last_updated": "2026-04-26",
+  "repositories": {
+    "joltphysics": {
+      "url": "https://github.com/jrouwe/JoltPhysics",
+      "commit": "f2723493",
+      "version": "5.2.0",
+      "license": "MIT",
+      "build_system": "cmake",
+      "status": "downloaded",
+      "build_config": {
+        "targets": ["Jolt"],
+        "cmake_flags": [
+          "-DINTERSECTION_QUALITY=1",
+          "-DDOUBLE_PRECISION=OFF",
+          "-DCROSS_PLATFORM_DETERMINISTIC=ON"
+        ]
+      },
+      "install_artifacts": {
+        "headers": ["Jolt/"],
+        "libraries": ["libJolt.a"]
+      }
+    },
+    "dawn": {
+      "url": "https://github.com/google/dawn",
+      "commit": "65ba313070",
+      "version": "chromium-6535",
+      "license": "Apache-2.0",
+      "build_system": "cmake",
+      "status": "downloaded",
+      "build_config": {
+        "targets": ["dawn_native", "dawn_proc", "webgpu_dawn"],
+        "cmake_flags": [
+          "-DDAWN_BUILD_SAMPLES=OFF",
+          "-DDAWN_ENABLE_OPENGL=OFF",
+          "-DDAWN_ENABLE_NULL=OFF",
+          "-DDAWN_ENABLE_DESKTOP_GL=OFF"
+        ]
+      },
+      "install_artifacts": {
+        "headers": [
+          "src/dawn/",
+          "src/dawn/native/",
+          "out/Debug/gen/include/"
+        ],
+        "libraries": [
+          "libdawn_native.a",
+          "libdawn_proc.a",
+          "libwebgpu_dawn.a"
+        ]
+      }
+    },
+    "flecs": {
+      "url": "https://github.com/SanderMertens/flecs",
+      "commit": "754e5ce5e",
+      "version": "4.0.5",
+      "license": "MIT",
+      "build_system": "cmake",
+      "status": "downloaded",
+      "build_config": {
+        "targets": ["flecs"],
+        "cmake_flags": [
+          "-DFLECS_CPP=ON",
+          "-DFLECS_MODULE=ON",
+          "-DFLECS_BUILD_DOCS=OFF"
+        ]
+      },
+      "install_artifacts": {
+        "headers": ["include/flecs.h", "include/flecs/"],
+        "libraries": ["libflecs.a"]
+      }
+    },
+    "glfw": {
+      "url": "https://github.com/glfw/glfw",
+      "commit": "9352d8fe",
+      "version": "3.4",
+      "license": "Zlib",
+      "build_system": "cmake",
+      "status": "downloaded",
+      "build_config": {
+        "targets": ["glfw"],
+        "cmake_flags": [
+          "-DGLFW_BUILD_EXAMPLES=OFF",
+          "-DGLFW_BUILD_TESTS=OFF",
+          "-DGLFW_BUILD_DOCS=OFF"
+        ]
+      },
+      "install_artifacts": {
+        "headers": ["include/GLFW/"],
+        "libraries": ["libglfw3.a"]
+      }
+    },
+    "glm": {
+      "url": "https://github.com/g-truc/glm",
+      "commit": "e7970a8b",
+      "version": "1.0.1",
+      "license": "MIT",
+      "build_system": "header-only",
+      "status": "downloaded",
+      "build_config": {},
+      "install_artifacts": {
+        "headers": ["glm/"],
+        "libraries": []
+      }
+    },
+    "nlohmann_json": {
+      "url": "https://github.com/nlohmann/json",
+      "commit": "98386eb08",
+      "version": "3.11.3",
+      "license": "MIT",
+      "build_system": "header-only",
+      "status": "downloaded",
+      "build_config": {},
+      "install_artifacts": {
+        "headers": ["single_include/nlohmann/"],
+        "libraries": []
+      }
+    },
+    "enet": {
+      "url": "https://github.com/lsalzman/enet",
+      "commit": "8be2368",
+      "version": "1.3.18",
+      "license": "MIT",
+      "build_system": "cmake",
+      "status": "downloaded",
+      "build_config": {
+        "targets": ["enet"],
+        "cmake_flags": []
+      },
+      "install_artifacts": {
+        "headers": ["include/enet/"],
+        "libraries": ["libenet.a"]
+      }
+    },
+    "opus": {
+      "url": "https://github.com/xiph/opus",
+      "commit": "c6f8d82",
+      "version": "1.5.2",
+      "license": "BSD-3-Clause",
+      "build_system": "cmake",
+      "status": "downloaded",
+      "build_config": {
+        "targets": ["opus"],
+        "cmake_flags": [
+          "-DOPUS_BUILD_SHARED=OFF",
+          "-DOPUS_BUILD_TESTING=OFF"
+        ]
+      },
+      "install_artifacts": {
+        "headers": ["include/"],
+        "libraries": ["libopus.a"]
+      }
+    },
+    "miniaudio": {
+      "url": "https://github.com/mackron/miniaudio",
+      "commit": "9634bed",
+      "version": "0.11.21",
+      "license": "MIT",
+      "build_system": "header-only",
+      "status": "downloaded",
+      "build_config": {},
+      "install_artifacts": {
+        "headers": ["miniaudio.h", "miniaudio_*.h"],
+        "libraries": []
+      }
+    },
+    "sqlite": {
+      "url": "https://sqlite.org/download.html",
+      "commit": "amalgamation-3460000",
+      "version": "3.46.0",
+      "license": "Public Domain",
+      "build_system": "amalgamation",
+      "status": "downloaded",
+      "build_config": {
+        "c_flags": [
+          "-DSQLITE_THREADSAFE=1",
+          "-DSQLITE_ENABLE_FTS5",
+          "-DSQLITE_DEFAULT_MEMSTATUS=0"
+        ]
+      },
+      "install_artifacts": {
+        "headers": ["sqlite3.h", "sqlite3ext.h"],
+        "libraries": ["libsqlite3.a"]
+      }
+    },
+    "fmtlib": {
+      "url": "https://github.com/fmtlib/fmt",
+      "commit": "eeff868",
+      "version": "11.0.2",
+      "license": "MIT",
+      "build_system": "cmake",
+      "status": "downloaded",
+      "build_config": {
+        "targets": ["fmt"],
+        "cmake_flags": [
+          "-DFMT_TEST=OFF",
+          "-DFMT_DOC=OFF"
+        ]
+      },
+      "install_artifacts": {
+        "headers": ["include/fmt/"],
+        "libraries": ["libfmt.a"]
+      }
+    },
+    "libsodium": {
+      "url": "https://github.com/jedisct1/libsodium",
+      "commit": "df8802b",
+      "version": "1.0.20",
+      "license": "ISC",
+      "build_system": "cmake",
+      "status": "downloaded",
+      "build_config": {
+        "targets": ["sodium"],
+        "cmake_flags": []
+      },
+      "install_artifacts": {
+        "headers": ["include/"],
+        "libraries": ["libsodium.a"]
+      }
+    },
+    "stb": {
+      "url": "https://github.com/nothings/stb",
+      "commit": "31c1ad3",
+      "version": "latest",
+      "license": "MIT",
+      "build_system": "header-only",
+      "status": "downloaded",
+      "build_config": {},
+      "install_artifacts": {
+        "headers": [
+          "stb_image.h",
+          "stb_image_write.h",
+          "stb_vorbis.h"
+        ],
+        "libraries": []
+      }
+    },
+    "spdlog": {
+      "url": "https://github.com/gabime/spdlog",
+      "commit": "a297670",
+      "version": "1.15.0",
+      "license": "MIT",
+      "build_system": "cmake",
+      "status": "downloaded",
+      "build_config": {
+        "targets": ["spdlog"],
+        "cmake_flags": [
+          "-DSPDLOG_BUILD_EXAMPLE=OFF",
+          "-DSPDLOG_BUILD_TESTS=OFF"
+        ]
+      },
+      "install_artifacts": {
+        "headers": ["include/spdlog/"],
+        "libraries": ["libspdlog.a"]
+      }
+    },
+    "tracy": {
+      "url": "https://github.com/wolfpld/tracy",
+      "commit": "d653e98",
+      "version": "0.11.1",
+      "license": "BSD-3-Clause",
+      "build_system": "cmake",
+      "status": "downloaded",
+      "build_config": {
+        "targets": ["TracyClient"],
+        "cmake_flags": [
+          "-DTRACY_ENABLE=ON"
+        ]
+      },
+      "install_artifacts": {
+        "headers": ["public/tracy/"],
+        "libraries": ["libTracyClient.a"]
+      }
+    }
+  }
+}
